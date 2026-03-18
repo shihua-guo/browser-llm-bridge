@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     CHAT_PAGE_URL: str = ""
     BROWSER_HEADLESS: bool = False
     BROWSER_CHANNEL: str = "msedge"
+    BROWSER_EXECUTABLE_PATH: str = ""
     BROWSER_USER_DATA_DIR: str = ".browser-profile"
 
     CHAT_INPUT_SELECTOR: str = "textarea"

@@ -25,6 +25,14 @@ cp .env.example .env
 playwright install chromium
 ```
 
+若你在内网环境无法下载浏览器，可直接复用本地浏览器可执行文件：
+
+1. 在 `.env` 里设置：
+```env
+BROWSER_EXECUTABLE_PATH=C:\\OpenClaw\\browsers\\chromium-1208\\chrome-win64\\chrome.exe
+```
+2. 启动时会优先使用该本地浏览器，不再依赖 `playwright install` 下载产物。
+
 启动：
 
 ```bash

@@ -13,11 +13,19 @@ class BrowserChatDriver:
 
         user_data_dir = str(Path(self.settings.BROWSER_USER_DATA_DIR).resolve())
         with sync_playwright() as p:
-            context = p.chromium.launch_persistent_context(
-                user_data_dir=user_data_dir,
-                headless=self.settings.BROWSER_HEADLESS,
-                channel=self.settings.BROWSER_CHANNEL or None,
-            )
+            launch_kwargs = {
+                "user_data_dir": user_data_dir,
+                "headless": self.settings.BROWSER_HEADLESS,
+            }
+
+            # If executable path is provided, use local browser binary directly.
+            # This is useful in intranet/offline environments.
+            if self.settings.BROWSER_EXECUTABLE_PATH:
+                launch_kwargs["executable_path"] = self.settings.BROWSER_EXECUTABLE_PATH
+            else:
+                launch_kwargs["channel"] = self.settings.BROWSER_CHANNEL or None
+
+            context = p.chromium.launch_persistent_context(**launch_kwargs)
             page = context.new_page()
             page.goto(self.settings.CHAT_PAGE_URL, wait_until="domcontentloaded", timeout=60000)
 
