@@ -52,6 +52,7 @@ curl http://127.0.0.1:8787/v1/models \
 ```
 
 ```bash
+# Linux/macOS/Git-Bash (single quotes)
 curl http://127.0.0.1:8787/v1/chat/completions \
   -H 'Authorization: Bearer dev-local-key' \
   -H 'Content-Type: application/json' \
@@ -62,6 +63,24 @@ curl http://127.0.0.1:8787/v1/chat/completions \
     ],
     "stream": false
   }'
+```
+
+```powershell
+# PowerShell (use double-quoted JSON string)
+$body = '{"model":"browser-qwen","messages":[{"role":"user","content":"你好，做个自我介绍"}],"stream":false}'
+Invoke-RestMethod -Uri "http://127.0.0.1:8787/v1/chat/completions" `
+  -Method Post `
+  -Headers @{ Authorization = "Bearer dev-local-key" } `
+  -ContentType "application/json" `
+  -Body $body
+```
+
+```cmd
+:: Windows CMD
+curl http://127.0.0.1:8787/v1/chat/completions ^
+  -H "Authorization: Bearer dev-local-key" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"model\":\"browser-qwen\",\"messages\":[{\"role\":\"user\",\"content\":\"你好，做个自我介绍\"}],\"stream\":false}"
 ```
 
 ## 重要说明
