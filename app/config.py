@@ -31,6 +31,18 @@ class Settings(BaseSettings):
         except Exception:
             return {"browser-qwen": "Qwen-V3.5-27B"}
 
+    @property
+    def chat_api_headers(self) -> dict[str, str]:
+        try:
+            data = json.loads(self.CHAT_API_HEADERS_JSON or "{}")
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+    @property
+    def chat_api_response_paths(self) -> list[str]:
+        return [p.strip() for p in (self.CHAT_API_RESPONSE_PATHS or "").split(",") if p.strip()]
+
     class Config:
         env_file = ".env"
         case_sensitive = True

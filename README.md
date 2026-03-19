@@ -1,13 +1,15 @@
 # browser-llm-bridge
 
-本地 OpenAI 兼容桥接服务：通过浏览器页面对话能力，暴露 `/v1/chat/completions`。
+本地 OpenAI 兼容桥接服务：优先通过**代码调用后端接口**，浏览器仅用于承载登录会话；必要时可回退到 DOM 交互模式。
 
 ## 当前版本
 
-v0.1 提供：
+v0.2 提供：
 - `GET /health`
 - `GET /v1/models`
 - `POST /v1/chat/completions`（仅 `stream=false`）
+- `api_first` 模式：浏览器只负责登录态，实际请求走代码调用
+- `dom_only` 模式：保留原有页面输入/点击方式
 
 ## 快速开始
 
@@ -83,8 +85,20 @@ curl http://127.0.0.1:8787/v1/chat/completions ^
   -d "{\"model\":\"browser-qwen\",\"messages\":[{\"role\":\"user\",\"content\":\"你好，做个自我介绍\"}],\"stream\":false}"
 ```
 
+## 模式说明
+
+### 1) `BRIDGE_MODE=api_first`（推荐）
+- 浏览器仅用于承载登录上下文（cookie/session 由浏览器内部处理）
+- 代码通过页面上下文 `fetch` 调用 `CHAT_API_URL`
+- 不做凭据导出/复用
+- 若 API 调用失败，会自动回退到 DOM 模式（可关闭：把 `BRIDGE_MODE` 改成 `dom_only`）
+
+### 2) `BRIDGE_MODE=dom_only`
+- 使用页面输入框 + 发送按钮 + 回答选择器的传统方式
+
 ## 重要说明
 
 - 这是本机单用户桥接服务，不建议公网暴露。
 - 页面结构依赖选择器，若 UI 变动需更新 `.env` 里的 selector。
 - `stream=true` 还未实现。
+- `api_first` 需要你提供可调用的 `CHAT_API_URL` 及对应请求/响应映射（`CHAT_API_BODY_TEMPLATE`、`CHAT_API_RESPONSE_PATHS`）。

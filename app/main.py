@@ -23,6 +23,8 @@ async def health():
         "status": "ok",
         "service": "browser-llm-bridge",
         "chat_page": settings.CHAT_PAGE_URL,
+        "bridge_mode": settings.BRIDGE_MODE,
+        "chat_api_url": settings.CHAT_API_URL,
         "default_model": settings.DEFAULT_MODEL,
     }
 
